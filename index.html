@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>샘플보고서 · 엠브레인</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --blue:#1b64da; --blue-dark:#1550b0; --blue-tint:#eaf1fd;
+  --ink:#191f28; --ink-2:#4e5968; --ink-3:#626d7c; --line:#e1e5ea; --panel:#f2f4f6; --bg:#fff; --red:#c9302c;
+  --ease:cubic-bezier(.22,1,.36,1); --z-head:10; --z-toast:30;
+}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 .9375rem/1.55 Pretendard,"Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+h1,h2,h3,p,ul{margin:0;padding:0} ul{list-style:none}
+a{color:inherit;text-decoration:none} button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+svg{display:block;flex:none}
+
+.head{position:sticky;top:0;z-index:var(--z-head);background:var(--bg);border-bottom:1px solid var(--line)}
+.head-in{max-width:1320px;margin:0 auto;padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo img{display:block;height:30px;width:auto}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 13px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:.875rem;font-weight:600;color:var(--ink-2);white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.btn:hover{background:var(--panel);color:var(--ink)} .btn:active{background:var(--line)}
+.btn:disabled{color:#a4acb6;background:var(--bg);cursor:default}
+.btn.main{height:48px;background:var(--blue);border-color:var(--blue);color:#fff;font-size:1rem}
+.btn.main:disabled{background:#8fb0ea;border-color:#8fb0ea;color:#fff}
+.btn.main:hover:enabled{background:var(--blue-dark);border-color:var(--blue-dark)}
+
+/* 목록 */
+.page{max-width:1320px;margin:0 auto;padding:40px 32px 96px;display:grid;grid-template-columns:184px minmax(0,1fr);column-gap:48px}
+.top{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:36px}
+.top h1{font-size:1.75rem;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.search{position:relative;width:min(380px,100%)}
+.search svg{position:absolute;left:14px;top:13px;color:var(--ink-3)}
+.search input{width:100%;height:44px;padding:0 14px 0 42px;border:1px solid var(--line);border-radius:10px;background:var(--panel);transition:background .15s,border-color .15s}
+.search input::placeholder{color:var(--ink-3);opacity:1}
+.search input:hover{border-color:#c5ccd6} .search input:focus{background:var(--bg);border-color:var(--blue);outline:0}
+.side{position:sticky;top:96px;align-self:start}
+.side h2{font-size:.8125rem;font-weight:600;color:var(--ink-3);padding:0 10px;margin-bottom:6px}
+.side ul+h2{margin-top:28px}
+.f{display:flex;justify-content:space-between;gap:8px;width:100%;padding:7px 10px;border-radius:8px;text-align:left;color:var(--ink-2);font-weight:500;transition:background .15s,color .15s}
+.f span{color:var(--ink-3);font-weight:400;font-variant-numeric:tabular-nums}
+.f:hover{background:var(--panel);color:var(--ink)}
+.f[aria-pressed=true]{background:var(--blue-tint);color:var(--blue-dark);font-weight:700} .f[aria-pressed=true] span{color:var(--blue-dark)}
+.sec+.sec{margin-top:52px}
+.sec>h2{font-size:1.125rem;font-weight:700;letter-spacing:-.01em;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:32px 24px}
+.item{display:block;border-radius:12px}
+.cover{position:relative;aspect-ratio:8/5;border-radius:12px;overflow:hidden;background:var(--panel);transition:box-shadow .2s}
+.cover::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(25 31 40/.12)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;z-index:-1}
+.cover{isolation:isolate}
+.cover .dim{transform:scale(1.18);filter:blur(12px) saturate(1.15)}
+.cover .lock{position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ink-2)}
+.item.pick .cover::after{box-shadow:inset 0 0 0 3px var(--blue)}
+.item .best{position:absolute;right:12px;top:12px;height:26px;padding:0 10px;border-radius:13px;display:grid;place-items:center;background:var(--blue);color:#fff;font-size:.8125rem;font-weight:700}
+.item:hover .cover{box-shadow:0 10px 28px -10px rgb(25 31 40/.28)}
+.item h3{margin-top:14px;font-size:1rem;font-weight:700;line-height:1.4;letter-spacing:-.01em;text-wrap:pretty;transition:color .15s}
+.item:hover h3{color:var(--blue)}
+.item p{margin-top:4px;font-size:.875rem;color:var(--ink-2);line-height:1.5}
+.item small{display:block;margin-top:8px;font-size:.8125rem;color:var(--ink-3)}
+.none{padding:88px 0;text-align:center;color:var(--ink-2)} .none .btn{margin-top:16px}
+.who{grid-column:1/-1;margin-top:72px;padding-top:28px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:20px 64px;align-items:baseline}
+.who h2{font-size:1.125rem;font-weight:700;letter-spacing:-.01em;width:184px;margin-right:-16px}
+.who b{display:block;margin-bottom:4px} .who b span{font-weight:400;color:var(--ink-2);margin-right:6px}
+.who a{display:block;font-size:.875rem;color:var(--ink-2);line-height:1.7;font-variant-numeric:tabular-nums} .who a:hover{color:var(--blue);text-decoration:underline}
+.fresh .cover img{animation:clear .45s var(--ease)}
+@keyframes clear{from{filter:blur(12px);transform:scale(1.06)}}
+
+/* 비밀번호 */
+.gate{max-width:1080px;margin:0 auto;padding:40px 32px 80px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2);font-weight:600;font-size:.875rem;margin-left:-4px;padding:4px}
+.back:hover{color:var(--ink)}
+.gate-in{margin-top:24px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:center}
+.gate .cover{border-radius:16px}
+.gate h1{font-size:1.625rem;font-weight:700;letter-spacing:-.02em;line-height:1.35;text-wrap:balance}
+.gate p{margin-top:10px;color:var(--ink-2)} .gate small{display:block;margin-top:10px;font-size:.8125rem;color:var(--ink-3)}
+.gate form{margin-top:32px;display:grid;gap:10px}
+.gate label{font-size:.875rem;font-weight:600}
+.pw{position:relative}
+.pw input{width:100%;height:48px;padding:0 52px 0 14px;border:1px solid #c5ccd6;border-radius:8px;background:var(--bg)}
+.pw input:focus{border-color:var(--blue);outline:1px solid var(--blue)}
+.pw input[aria-invalid=true]{border-color:var(--red);outline-color:var(--red)}
+.pw button{position:absolute;right:4px;top:4px;width:40px;height:40px;display:grid;place-items:center;border-radius:6px;color:var(--ink-3)} .pw button:hover{color:var(--ink)}
+.gate .err{margin:0;font-size:.875rem;color:var(--red);min-height:1.55em}
+
+/* 열람 */
+.view{height:100dvh;display:grid;grid-template-rows:56px minmax(0,1fr)}
+.bar{display:flex;align-items:center;gap:16px;padding:0 16px;border-bottom:1px solid var(--line);min-width:0}
+.bar h1{font-size:1rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.bar .acts{display:flex;gap:8px}
+.icon{width:36px;padding:0}
+.stage{position:relative;background:var(--panel)} .stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;opacity:0;transition:opacity .2s} .stage.on iframe{opacity:1}
+.sk{position:absolute;inset:0;padding:48px max(32px,12vw);display:grid;gap:18px;align-content:start} .sk i{display:block;border-radius:8px;background:#e1e5ea;height:20px} .sk i:first-child{height:34px;width:45%} .sk i:nth-child(3){height:260px} .stage.on .sk,.stage.bad .sk{display:none}
+.fail{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;color:var(--ink-2)}
+.toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,12px);z-index:var(--z-toast);background:var(--ink);color:#fff;font-size:.875rem;font-weight:600;padding:11px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--ease)} .toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .head-in,.page,.gate{padding-left:20px;padding-right:20px}
+  .page{grid-template-columns:minmax(0,1fr);padding-top:28px}
+  .top{flex-direction:column;align-items:stretch;gap:16px;margin-bottom:20px} .search{width:100%}
+  .side{position:static;margin-bottom:28px;min-width:0} .side h2{display:none}
+  .side ul{display:flex;gap:6px;overflow-x:auto;margin:0 -20px;padding:3px 20px;scrollbar-width:none} .side ul+h2+ul{margin-top:6px}
+  .f{width:auto;white-space:nowrap;border:1px solid var(--line);border-radius:18px;padding:6px 13px;font-size:.875rem} .f[aria-pressed=true]{border-color:var(--blue-tint)}
+  .gate-in{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:16px}
+  .bar{gap:8px;padding:0 10px} .bar .txt{display:none} .bar .acts .btn{width:36px;padding:0} .bar .acts{gap:6px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const 보고서 = [{"id": "app-stock", "cat": "앱 분석", "ind": "금융", "title": "증권앱 통합 분석", "body": "이용 현황, 유입 · 유출, 앱 간 스위칭, 유저 프로필", "data": "앱, PS", "top": false, "w": 520, "dim": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAPCAIAAABxxpiMAAACRElEQVR4nH1Uy24TQRCs7unZja3YIY8LF0RyRPA3XPlifgAJJRcugB2M1/Z6dx7daMY2SiLBHHanD1Nd1VUz9PHDp3v82PJ2tVzlMJzP5jlnAOM4ABTDmHMiIjPDf5d8Xn0ZKYQ8Dn1/fXVx+/bNOIac09f7+yEERwRTVVBZDPwTTvz11bwVMuo2m8X3h8fFZyfeifiQbmTS5TFPpl6aYehjDFRwX0IYQARpKDaOlo+P6/XGOW6mcyZWQODAXpgySA3EIkIglFN0YlbK8tOcZL/fgCYiTEjs/O3dOwCL5TJmHQjO9BxslifsDFZ61PWUUdtOut8/ZRjHwwAmk2m/67t1N6omhXPeMaBJyTHIIDFHz6KaQk5U1BhXof1+DzPpum69Xh/Etk07xNhqmjGIYsq2jbhqNUGFkj9zpmGgPDtvPDPIkeYx6y7pt96EmavoYg4AVbx//co1aHxVARVH5pgSyVlrapojJaAAiWkWx7/C7mGxlAJRM2IwImi2Zj6XmVkiJnCdapWGWPcEb1ZKmIKcsmijxbUXThKMcPxWZ6yWx/3RpEMGqnkOdmj2HIjKEEPWHMxyQcWRRaVQE1PLQ8zreaIYq1uzm7sjG1Nx0rTnzjlmYubnuaOi/Rie0zBO9Hbb1VNGZKaXl3MAw37YbndlSH9zXMJYsI6BPGURgG+aF9KM2Z9NL9g5aWM7vSidK1UQFb80E7HBUgwplpt8EFuuk+ufzwg27nZDuf3kHZmWZwDEGQa1MIbK5SDMTu+BxRjM7A8gL1vFMPu3VAAAAABJRU5ErkJggg=="}, {"id": "app-travel", "cat": "앱 분석", "ind": "여행", "title": "종합여행 앱 분석", "body": "이용 현황, 유입 · 유출, 앱 간 스위칭, 유저 프로필", "data": "앱, PS", "top": false, "w": 520, "dim": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAPCAIAAABxxpiMAAACLklEQVR4nHWTS24UMRCGq8p2d093T3hlkSXiJSFEInEJLsCWM3IClqxyAGABCqtEk0ySTmf6YbuqkHuC0CQzJdlqteTP//+XCz+9//xLz04uT/wQcmfqej4MQwgBpwp+ZI6IqKoIqRS2Fx1f/ThtFhwlxlDX1ZvXL+d12a3a4Ie+XzFHVZl2jaBBZQcH8NXRx1luCalpbs7PfqtwnhfOuXEcilk5Dp0x1rmsH7q5oCVzHvqtIJthyAxeLBdN0xIhkIkxsEQVDcGLiEKSo+nDymRwqzvb9y3gzCZNIjEe7O9ndakiy+XSe28MpVyUrTW3iSCZye8hVDWEYIdxhCnXclb67raLvLpujTFk89xkAMAx+jHZWYcdgB/KSa2onj5XTWIRESTOypJA2rZFpPRHVdNSBFzftytsSzQdmLjM6tysqirFIsagEsi4NVFVOY7B9/+UPQCthd21EBRN1g1jXhSWrUKVFxVHxpQ3+rH3Y7dLlN2wikQQ3eMjVofiw+UxQMVhZWYHiKTDn12+7oMAUHgw87dEtfjGX3wDBbv3zj35QJT58Qs0C7AFbHuW90CAaDTeAglIB8qmfuHmh8p9Sors7gnZBCFIYKDFV04VPVu6/I7XP0GVjI3dlaIB4bu5+59V6uZmRgrOmqrQ5vpm6Hsi27ULlWREkx3M8irNpzGQHoWsuzQ11G8qQhC1NyuhbO/ZowMVkUkbAMQwkkFjMhHJizId5ijMCioc26vTv3RTbioHAfR2AAAAAElFTkSuQmCC"}, {"id": "app-stay", "cat": "앱 분석", "ind": "여행", "title": "해외숙박 앱 분석", "body": "이용 현황, 유입 · 유출, 앱 간 스위칭, 유저 프로필", "data": "앱, PS", "top": false, "w": 520, "dim": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAPCAIAAABxxpiMAAACPElEQVR4nH2SzYoTQRSFz731k+4kk2G2gjiIGzf6GD6BWx/YraA7YRaioDNJJ3b6r+oeqc4wTAa1oKGhu757zrlH3r/58Hm4ubm7EZPgdbVa932fUhKBiE7jkHMSCEH89+jHuy+/2q1Ap2larZYvr18sq9gdf0/j0HdtzimDE7MBJM3sXyB59fZdvQgq2jTNz+9fzaYYFyGGcRjruu6Hfp1RqW/ykBfRq2vbg0AeIwiIiI8yBSe3t7dNs3del4uNiCNNnTeqqvfOi7igarPbEKrCeTBamGI5+a47QGrvVZDVxefXr4OTu6Y5HjsFCektd4CDVLO7UOtjMaISF/Vh+8P3w1CUidT1sm277e4gecwqIUZHS4QNWVRJAiYiBf6AIZkxdkcSfr/fN01z+rCICzANlm2c7geC4irYKOrglrBM62djKhrFLSEO1oM7r6plDkAzlhnmq2eWR4jQO1hGAfUy5QKCIXezY4Wr5nw8kwHmC2JWS3BOUwxqLtpmDbM5S4KV2+49MkFz9b032lwuOV33T9qQaZculu5oIBMEURwN6fLyopsTM5vKfWZIEDHxE7QDz0ClwUSo/abWbCa+6DHSCameGAFUdGbwS49xMoPR5xB3u3NFxjwc22/9J6eizpXoeDbn9JRT1nOfiBR78hgkpF1dbUpMxqbZp5RUy2/n9ksuD++l02EBnimianRhHZ0k4AKOOU85pymd1vq3Q4h4H0ffPgnbjse2GXqjnWoxb4SnvfwDxWkcSP4BjbRiGZ72BgMAAAAASUVORK5CYII="}, {"id": "app-delivery", "cat": "앱 분석", "ind": "식음료", "title": "배달앱 분석", "body": "이용 현황, 유입 · 유출, 앱 간 스위칭, 유저 프로필", "data": "앱, PS", "top": false, "w": 520, "dim": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAPCAIAAABxxpiMAAACLklEQVR4nH1Tu3ITQRDsnn3oJNnG4IyAxM4o/oaU3yUhJSAxBK7iIcDSndDj7nZnqL2TXRJFeYLdYHZ7u3t6+fbNuy9ucbe82zTbSXTz+VlKfdd1aiaUvmtzTgQNhifLf1h+6qRv2y7l/urs4ubmerVc3t7eppTGExlmpkKhlRKR/wOFqxcXEy+QpmkW3z7/XLwPIYYYAVTVdNfuLjMr8XVucxW9uM1mTfAYwgCSPrKPjr9+L+q6cV5m8YLOmZpIWZxE7xzpgoiSIEOoCs6j0IJJzcnvdmtw6r0QWVx8df3a0+5X9Wa7daSa7U13gAMrwAxhekTHQJE4qdbL737ftoUZOZvO/my298sGaa+gCz4Sba9OC5XBbGPhMno0UDKznLudmsE3TVPX9dibxCr322xe056ULUhkuggzSqBMANO0fpBkEi9hCmthKy8iLA9BNQ8H6KuXmnaglKlbD4ZyrRwa/HDzcR+EOdBbvwTUjwSPZJtaVrohOwAjoAcV5XZx5UEYnCmgY8QK0HEpcC5RLRkgZDYNDIJDdggT0gykqZmjOIZWd7UNjB6LQ39aBR+jZiuCUHiYFSSRkgkB+sR51E6ZDELPNJF7ngCp5r5rv/74SMKV+BR1Y2iGmT/sQw4OQxz7dgJEM31+eT7yqpsm9YmHDzF6chzEQxYBhBBhJx6VGcfqmSBns5kSZm3XDa+f/Il/yvvQtdtTj4CmWXXtHsWREgvTYWRPfv2+78zsL58qPhzFaZqbAAAAAElFTkSuQmCC"}, {"id": "pay-subscription", "cat": "결제", "ind": "유통", "title": "구독 · 렌탈 정기결제 분석", "body": "구독자 프로필, 결제 분석, 동시 구독, 해지자", "data": "결제, PS", "top": true, "w": 0, "dim": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAPCAIAAABxxpiMAAACPUlEQVR4nJ1Ta2tTQRCd195HXo0NtbT4RQS/CP7/vyIolUpbNGjTtEnu3bs7I7NJA0L1gwcWdvbOnJ055y72fffwlBVkc399ujibz0/gv4AxptufqYsWsAPtmqZJKYkIEcUYRcTM1FSzsjDQhAiZ0MySgrD124e6ac5OJ2JI2922biZNNU2RhmxDhmzGDENGBTADRM4GpmQGbKAGBpizAWAGjglUPdYhaxD2gEqTAAa+EA+blNVD8oOsWqiB8HCHmgqjIOLjwyoEmc1mZgqARFj4joS2fVr3sW+bhhCm0zGglGO/08y3Q0qiZlK1IWAcEiGws8hRQSgwDHWFVVXdr9O35eN4NFqcyGTEToUQBzMDIYTJqBLx4qub9a5Lk1E1n7XjhpgxpdzHoQ5gENq2/Xq3/nITL19X54tgz/N3MQXxJiFnZWeHx03admmzy8tV/PBuzoylcRSWEAIAnL3i6Xh8vhgFwULkEPLOncjAEFHVPr5/dRznkMRkgVJKqsrsXlTi2qkC+U9QBi9q+Tdm3ov7+Xp1u9xtdsWZkpWz9v0QREQ8p3bSYbPtszrMLOfM5HY6karupf21Tp+uVsv7iHvjim1myMzoJsJ00l6ez+ezNghhARFVVUAsGu2TAOztRV1Xo9m0LU75IQKQC/XCkzgUHWN/AapEZGZdH5u6UrW9UAiwHxIMqPT/IqXXmzmRZ6uWTlnNiqZ/3Jhz3kv2N/jsXdfdff/RdbucqRq/YYaLBYuQFAeex/gHyQG/AZQNS/iO7VHJAAAAAElFTkSuQmCC"}, {"id": "pay-card", "cat": "결제", "ind": "금융", "title": "카드사 · 간편결제 분석", "body": "카드사 점유율, 병행 사용, 업종 · 브랜드, 고객 프로필", "data": "결제, PS", "top": false, "w": 0, "dim": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAPCAIAAABxxpiMAAACnklEQVR4nI1T224cNwwlKY7m5r0v6jZBgwRB27e2KNBP7IfklwK0L0GSwkGcpLZ31+Odmy5koVk7CNCH9DxwJI1wRB4eoncuxKiAf7/7+Pzp4yxjAEVIQeG/UMT080s451QVvfdN0yBiXVmbVwDTPb3//n+gc965sR/l6iBFnkEeRnM85950G+ICVBWUFFFNQPE8VmWRMQOAiABCSlCB2bColmV+cRX/eHH54++yfvLmB/nkL1ftxdMOIhOKKCzIwd1iuyke4WJWl2URQogizIyIqrpZLSi9KQnzmVk+2kfcXw+zl7M8//XlvPDAhhhYCIt6nB+7tk1yICIRTWqlOKmWFoYzIhz6ePNqOzY/fZhh/e0FoSBwegNTGRjYO98Po2jqAU2JpLofQADgvQOAEJSQbN0soTk/Wr5ZAN+BIpEJK/XrnTX8/NmTs7NKRGKMgGiM+cxFgECY6AxB6Fii3fn6sDlU84NIoeiNE70tCc31zX63v72/bIzE+GVGrKImZ9VYlHz+83tXvvslPzy7XDR//eYiE8Fwpn0VtpuqrLgsC2NMCEEnrpPSJ58wILpx9F4H8RdvgbP1vtrs/vneba+QhseVK0eOw3x2u8XSdsPd+w+f1quFipIxPgRDNOWlKCKqcjjqn6+PRhkN0gyzejS2FR2+y9r6etG0ZyohWuttaxjXq2VyLCQT5blVVZsxBu+buyMRVCVnNp8cTVOcUpZTP74OjqKQXGHaXqTtsoxPJkkkKgSQW2vurTyVMLlmUgd0msrTCbOBPAOb58x86sK9hA/D6UPshp6i1vXDJE6kyZHT1vuQhI8xdG0XFfaHpq7K1XI+DIMxfLM7iOpqOc8yHp0ngP1tYzN7/s2m73sA7Prh2HZlWczqqijyfwG9lHyJKSPswwAAAABJRU5ErkJggg=="}, {"id": "loc-underground", "cat": "결제 + 위치", "ind": "유통", "title": "역세권 · 지하상가 상권 진단", "body": "방문 · 이동 동선, 결제 분석, 라이프스타일, 지하상가 제언", "data": "위치(wifi), 결제, PS", "top": true, "w": 820, "dim": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAPCAIAAABxxpiMAAAC0ElEQVR4nGWT3W4cRRCFq7r6b2bWu17ba7BjiFBIiCIFpFxxDQ/Ci3HFK3DBa8BFZCGMCHYi/5B4ZndndmZ6pqtQL8hyknNV6i4dddX5GquqgiRRihAxxkhbAUCMUUQQ8b+aiJgZABDRWgvvSwNi3bQsIszMAiBEOoSgicjoIsuREASMy0Ag+SOAwBAFMDmCgAA4rbRCJFTaEAiMY1QajTZk0usU4AgRhhGJtGhjjTBHYYR0oASGYRCFOtkLRhEFsFrdWmN9li3PrlaxfbA4SrPsFcuX5/Ovv+jO3w0OqWO7N1lf3+b7Mxql9+CLQupOAKmw2F2+++enn90P33chhn4kdv3Y5S4TAyp3vGqhsLwpfZ6Hti9yHdtAzjblsot6fujK86o38fk332p0xj/7yme7xkA5Nmhl1x6s+uCztAzan27aNhjdA2Yzs92WJw27xVy1HDbN8fPH1Y+/bHgfR2ZCvLy4IK32FntKuVfnrwdQX352NIRwdnl1sjgYxJ7+efrwcH7y6Um5rtfNm4PJESoFHIduiS9X+ZNjBZElbnzkN7+dMowK1fXpH82rv4lIEe3etB5pMXUvZoeHNCWiHWOrX68HwcnOrCpfl1dvd757ak8WGEIAQGN0ijER876iAOEYYyJlC1dSiGBTffH7WQFm9miB4LBp6hCGfhhDGBBRRKw1RZ5557TWklCVul43TbuqN3meiYjzNnPeWXOHJTMrEMiyrKv76u2yW7dGkdVaWP6HGJKIdObz0IRu3RlRhhPiWyX078gGhXgN1Q3fYouP/PHjxeek9f35SKlSmr/4xgYdO54WxYsHT7z393uw6zqOsRxqcgYRdyjLtPtgXX3fr/tmA8FZL1uy53pijblrYGY9jmN6YjUOHGbTiZ+n6/suIpIC6aUIuP/JFLT6KJHtaIhgrR0klsslaihmhVEfthJR7l1EYGAUTN/1o4D/Bd/RfPzy8eNUAAAAAElFTkSuQmCC"}, {"id": "loc-ooh", "cat": "결제 + 위치", "ind": "광고", "title": "지하철역 옥외광고 타깃 분석", "body": "역 · 시간대 분석, 결제 분석, 고객 프로필, 광고 집행 제언", "data": "위치(wifi), 결제, PS", "top": true, "w": 1280, "dim": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAPCAIAAABxxpiMAAACvElEQVR4nFWT224URxCGq6pPc9gd4sWGgCNbgJRI+wS8DO+LuOEKcQECicgCbGWdXc+5u6qint0oSl9Mj2a6quv/6i88dDMsS1WtMdYQQhIwBJw3hGEWACw9IgIrARoEAIQYk4jkr8uy/2Wxdrff3/7Vzva8xt2BNxcNdKN6wshCxnSjbsqO+1sWjSldX13XVTnHeMyFS0UKSDi13bcPD+0Qx1ScPx0H3TTuz7v2p4QQwhXc385Fb1y/u5liqqrKe7/dbh9vzlJiRMSHPi41oUqkOFpDkEYIa566+/0hMg9ivXNeBgHy6w0hMbPzvu/7uqpD4VUUAPGh7UX1KFAAVRXRgDIgeeeIyGD+ywoIYGnRgagKRMCs+m+sTWlOKTFLVYZg8m2Ekk+BLIAxgwVw8P+1ILaZ+wk2xpTzBmu6qEnROTAAhmNKPE5TUVaGkBA1zeRC7PYw97a5QOs5xRjjNM91WQAZy1M33N+Fy5f85d1483lE8M9+39fPLMJqtZLu71Ssvabh5lN5vcVv76dPb+fXb/zFb7c/viOZZr2W/jC72qqiaEaTwqNp9SuorOrGGIOgWRc5VE0KU1h7lq66bJ+//sVVqJBlL40XW4AqESgSioifD0X7vYgH3VwTKGVMQCo5AsCkmRAsD2E+oHWaowwsiUiZiEglFRqNMWG4a3YfG+i8N8y8tFKNMgCScuVtKMpq+Pno4WtGllu3NFqEJAKCTWgPTCXA/dl2d9WcXb7YGKfCKoREk3pcvDABlcJdOB/P/lhZhwoqkvURCnpQxX4Yh3Fq1qt2iP0U12UIjrquJTLeOwXIGlWl3bmiTv1exo6evCLCceizLZwzKkI2j0g2q4rBTEMWSUdAR7NpvnfRl71K2Y2chyG/H49g3vPQigrmZ6721AiRGONpuE8DfsJirT3iUZWTORdv/wNV8KfeCjifzQAAAABJRU5ErkJggg=="}, {"id": "loc-mall", "cat": "결제 + 위치", "ind": "유통", "title": "복합몰 고객 분석", "body": "층별 방문, 결제 분석, 경쟁몰 비교, 고객 프로필", "data": "위치(wifi), 결제, PS", "top": false, "w": 600, "dim": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAPCAIAAABxxpiMAAACMElEQVR4nI1SzW7TQBCe2dk4drNNnaaE0lY9RkgceAVegDvvxYsg8QCFMxekHhGiSCC1ooRQJ7G965lBayf9ERXlk2VZK/vz94e+vAKA1WqFiACYZSkiagsAaA//CxYAVPX84pzIGmMODw4QgYgoSQFUQsPMHfW/ibBTJBxBlprQINF8Njv7emYMTadT57ZFmIgeVtQSIotYtIhI1Lu8/PHu5CTpZ3vj8dbWIITwINFa0enpae3948nk+PhYVa21aDtrVWsNRO63FiNsc1wTsYivvTGYpqmoElkRAUSDEdp9cB9UVbi5sWZtL9I1QURE1RCYjRe9dX8gI0T03s+LRTbIB5lrz1mZu/JVdW0A2+e7lApyQyQiaeaGfvn5/esv+bMLPXo+PTzYn/iyWJT1KM8BIIRQFMVOnltr4fYU5M6OxJD99vHt2Yc3n7JF6Yr5/Nerly98w1FRzFy4aaqq2mYGaon+Gqppk4/v7zx5mm3v7u8659zR/hiRTBe5qjGmlySj0SjKifs3kai7NjWsW7M2Qdv3xTlSsgxmx2Wq0HCDgESm+5dBjEW0IV3ruW4tEiFiVQcfK4M0TZ0bCHNU2xXX9tgFG+dgTLS6mZWqSBM29SMa4KqYDZwzoqFkaFO7mi+Y2Sb9LO2rNMZQHbhaLSlJsiwDiQkiJdGgakukYFATI3z1vfJl3LEdDvJHHOp6NV+Wv5vhLqVDZuklaaiK1exnSNOe2yuKYjw5tL0tBf0DEg4/zl5V7ToAAAAASUVORK5CYII="}, {"id": "loc-district", "cat": "결제 + 위치", "ind": "유통", "title": "대학가 상권 분석", "body": "방문 시간대, 결제 분석, 라이프스타일", "data": "위치(wifi), 결제, PS", "top": false, "w": 0, "dim": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAPCAIAAABxxpiMAAADEklEQVR4nI3QyW5cVRCA4VOn6gx36MFtu21LFoOSSNmD2PIQvDHiAUBIXsSIJCJ2jNPDdd/pzIUQL8C//lY/fPj4Iedyc31trQGQzAwA4n/HQvynoXt6TFIIJI4RSQHic/fYCJVKJ5iKhCpKuVxxzCiG5vwq+fR5fqqwMmFJGqLyU6CNWdIYmWylpYDKIIBqmnfH+2+72bR68pOypuwiu9BWXjQLNw2cE+QYA8dJ5BIPF34RTTd6mUIPxQcfcgw+zqX/wiQ8KVmgalqbVrlWZ2ZmbZVujMLd82ktN1dnl9pKBt0MTTzlMY/w8d2vhdEu1mlyT8cHC5JtV4pCRi0BhOWp883XRCQNayFqwpCmHGXIxDm1ZHfNrBAIyhwComnJqHV95kKQM/j+bw4yT64mucf27nky0lxfNW+2mkUeR0USEYWtigS4AAVKURpeLJmwc6FeTiEjKez25/sgpEiFAam9tt8jfhrN6xWI0AvbbLe2eynBJVk33nldFCYkZ2+kkNo44XcNIxxCXyHWRgwzIWBduWbleumm8eFYoc7++WgM+nG+sDMzcQgup9XijCwpFqUb8+X2FbphuPt5JSlKYtnshlF07+eXL+3t6xsjDy+QWazr0B/E7aWGWiZQkFIWuZgVOTfElBpjx5e9L1y//c6//wNLMOX4y/19R2SG9U8//EiA/ek05Ewcaal0s3IhSWBqk80yBA/3d7+FeSKtSNfMOQQHnz5Xww4qoogvr74Ry/VamUM+LMtGaeHGiQuWnKQkKTjXhQJ5H0kWYUgtNpdHd5IOQFtos6u3hclCKpz/2v/+p4pE9q3dxJxi9orbYVXaHGi2YmCBjISElZK02tfDqe6Xp2V7mqbN9ZFpQxL0XDHUg3JharhebM3RHzvRr5PFWU7LbISUk8jAJSfi1J/M0JfJhoXJpohnkJsVUBRBGdMjXOHtw1B9tbjm2DXL1lbb0+PJRNInU2SWRLMfVO6kUCg0ns0X535jSi4i5xVZ0g03uy+H7EICHc63RumJczgWcfS1QSFKjCW5f0+pzIj2H63m4JlJLy1eAAAAAElFTkSuQmCC"}, {"id": "qt-alcohol", "cat": "퀘타아이 + DDP", "ind": "식음료", "title": "대체주류 트렌드 리포트", "body": "비음주 동기, 술자리 불편 요인, 대체 음료 니즈, 술집 결제 분석", "data": "퀘타아이, 리스닝마인드, 결제, PS", "top": true, "w": 1280, "dim": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAPCAIAAABxxpiMAAACNklEQVR4nG1TWW7UQBCtqt48i4eJhEBInJBjcA6OwVVAImyBCQnKIqQh9ri3KlT2zCQoeV/trq5Xy3vGP9sB9hDnPYjgCFFAl0QAQSRY8BYBgIg0IIWZczmkAlhjCPUlEOGPs7MQQkppN+xmzQyFV1CwRHDhw5bbuTMG+37nrOHwaj5rXj83WmdMt9qJfiAirddrAbDO+RC6vueSl0svWBF5tbClVBFarZ45awqZpkFLwAKFAQFw2yVE5Jpyzk3TBO+NQQTQLK5le1PJRzvDkjQagqH9LMy8uc7W4nqBlceOxglRKlgSQkEtINYgGONmQcgZpMTgnTmyTMt6sfZDZhBGAI2ISAhN27ZIhmh6q3sVQZifcFh655dtO263/vp9wyzCfDfU85vuZGkqj7wTfc55iOnT1/PdkL79vKzMMSVAKCwoknOOQzr9fhFjurrddrt4fnH5cZPevLu9b3CvvIiOLVBK3d7t+n74vLmFqy/4/i3QaAWAyvrGWVOrDDEhgrP3o+5P1piRT7U0o1MKI8bOXJ8KwGQRUB5gFkRVWQRKfbCySX5rreqvxdVQIx2w8XX5EqYoII3Jxuj6ENEaOVlo7gSVHwDmjUWQIUbvfNf3wfvK3HiXh97N23H5/0WZ2Xnf7VK7aPqh3BNN3RIiq/0Ve/mIpFYB0C4fRYmwVL1Thr99Ps45+f3heRLhAB35GD1cHf61GLWjp4FQtaL6RJdi7bTvJ2GJDpyPIADO7a0/fR7rP8Y/lRlZfsFEhuUAAAAASUVORK5CYII="}, {"id": "qt-meringue", "cat": "퀘타아이", "ind": "식음료", "title": "머랭롤 SNS 트렌드 리포트", "body": "언급량 추이, 평가 속성, 구매 계기, 불만, 맛 조합", "data": "퀘타아이", "top": true, "w": 1280, "dim": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAPCAIAAABxxpiMAAACl0lEQVR4nF1T247kRAz1LamkM9O9s+IB8YAEL1zEH/AL++E88AVIDG+A2NmZVneuVWUbOd0ghKOoJCc+dp1zjH+9XgGAmRHQ3RHRXQHcHQjRABEQEW+ZOCPQwdEVkN1BTSN1nQsAjONo7sKsWlEOiMQERaGlepm2Uuw0MBKpRo27E4tTD7oQ+jAMACDRCOD5+blUPR2PyzLC8JVhOvbwNpYHetum13nJH7uUUlLVWuu6LsPxs5K+zK+/Hgf+9pvvYqLLlN2hbRtmsP0mYJpzmZe11gIUnZhQRHKpTdP0XdclMQNwBWIHyFu5A6WWS87ruiAnoMQEXQuqLkzTPBKyYXL3PpG7AcC0AmNFqO7gbsMwlOoCAK1Q2fRyObP0WfnpNKThUMkR6rbOc05ICEhtw4ck5vDpPI7Xl/ePkrfNsH06PZaqMdHQi5tdruPjw1DyOs7bu9M7JNyKm2PetoaVmWl/GyFEzzn/9MvGhD9+f1Tzea2ECGZGRA/DICL94cEw/XlWIny7LH98vOS8VOdcYcsawiBWxaL89efdz7/p768lgHfVwifmwCJqYKaG8vQoEJ4iYWExN91VCD/tTvJ5Uyb68MPScYvYIIBgdLBpUXMLTwL2LXViamElYWBEItpNGZ3NQsRprbqeU2renwYNCUGE6eXlE8TPkPPWpS4ND7lC20BV4JjIVUNtACBs52Xb8vrFU3e+DiJ0HUeKSDguxbVoXMncDBH7vm8kvE8IW65EGPMQcvjeAGyapkZkq+6mIWV/mLddtUYYwM32RYN4dtacCMMn5hDUxOVsX8b7ltzYAgSHWK/d9bFBNxrD2OalFkK6L+gNPYrjq7uLCFHw9W8E2bXW/2TuEYT9EzeUHfGOu9Pw/5K/AUJ2rii2HKCMAAAAAElFTkSuQmCC"}, {"id": "qt-sparkling", "cat": "퀘타아이", "ind": "식음료", "title": "탄산수 · 스파클링 워터 SNS 마켓 리포트", "body": "언급량 추이, 음용 상황, 선택 · 불만 요인, 맛 · 브랜드별 언급", "data": "퀘타아이", "top": false, "w": 0, "dim": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAPCAIAAABxxpiMAAACj0lEQVR4nI2TQXPbRgyFASx2KVKkLDmup50ceuuh//+/dKaZ9NJ26ih2IiqyyN3FAp1dO2mOxQwvHAD88N4jiuQUk4GlLNth9N4ZAAKYmWqB/1eIyIj4/v27+Xw57ILDbIbjOMYUD2/e7m/vVRURv58xs2/D379nM/MhTNP0vF76zu/3h/v7H0SEfU+trKLpfwPMjRi+8b6sxlLkPM9rjH0/3NzctA5FpBiXeZ5FZLfbbbdbMwVAVX38+PG6LOM47vd7a+W9JyIGgJTTsiyIMI5bM3POIRpRZS8ipZSGUCkQIaYUY2Tvr9el0dgLYyVqwwxgIkII12WBKjgOw0DkzLSUgq2+dsLX0wwB1QwRCQBKKZKTFnHOfT5ff/v9j8sSASyLiGQtigifno6Pj0czE8k5p6JFtVy+zMtyfVG9LqpsSNdkp6v4bvPrLz873/XD1PnqaTGIAv8cPy9RnXNE6JlLkZRivaBK0EwspeScoiA79IwE9nw5o/OCfWCQUrHBlHRJyiF0nunPv/4O3gEFkbjb7Xfbnh1WaZxzIyMgmIGaAdalm0Ax6xCIHanC5VL6wEaYRN/+9GMB58ny+qWd1GLxmoXXB6jJ7xwzoQsEiFq310yo2RBqrKqDCFrKc8597wOTmlWTmf2LL6UVc9eakZwrpYra5KTmTM1B9VxNpDB7A8wiVaMY44cPD7eHgw/BkVNTx2yqDw8Pm82m7/sQAhGpGhHFuB6Px7u7O+99I+BKqtUERoSnT09FtQvBsyeHOeXD7RtCPJ1O67p2Xaeqw9D3/VZVT6cTc3UTEdixb5+Zpqn9IudzTOlmt3Ovt2jOeRiGdV0BYLPZpBQRaZ7noR8AYNgOL+FsummMaZqmfwFZlLOQdXLM+wAAAABJRU5ErkJggg=="}, {"id": "qt-blusher", "cat": "퀘타아이", "ind": "뷰티", "title": "월간 블러셔 SNS 광고 인사이트", "body": "채널 · 광고 비중, 평가 표현, 구매 계기, 캠페인 전후 비교", "data": "퀘타아이, 리스닝마인드", "top": false, "w": 0, "dim": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAPCAIAAABxxpiMAAACG0lEQVR4nI1T2W7TUBCdmbs5TksXSlVQxSP//0u8gESrJmnS5C6zoGsHGqSqwg9XY3t8Zs5irDUfDmW73SLR5eVlCAEBmRuihRDNDP7jEmGPiHn/vHt+jDH9fHkiIjAYFuPN7f0pipkh4jtYHpDK/mG//r4VQIIYPLOEmLi8fPn6bW4iIkRU1XcWxFrLZr0S5Y/X1/1+GqsqpubCYGZEtNmst9vd1dX1cjm+iSXCWGtujZ3zPviJw98RiJ2Qde45m1mMkQjNjsPmpvmDrpGZpRRbYzBTM8IZoavCIohIRCklIhIR1dd1JrIyE+8aIWJr8rDej+PICmNEmnAIUbmGEJxz3Nou57OzpSNS1T4EumSTuXQEMjPv3f3tlZoCwOagrm8FYigswzD0mc5lcbLXGFzwlAsnshBcCHFG6QuWkru6Hc6DGYKhKUxji/TVUhpEmGshH0vlsj9gpwMIuHt59sPw6eYGzDwgEOBh9QgxqFonBoDkEPHHr8e0GD/f3RGi5L1zeUAcLwbwEZAaKwN7H7pYpt21Whu3Oo5LUQ0h1NZSGho3ZY4xIiIzz69aayGEknNKSVWYZbKSuli15lJqKeXDxQUhgSkgzq7jVNhrpm3yu/s1p+lv0XNUShbpLsYYVfVPRI4B+beei9Pz2KAqHsCcIxVlZu+cTSE8aTrN6Fycnq/PPSHtdrun1er8/HyxWADAOL79H7xzifBvP7Bn+tkZc6QAAAAASUVORK5CYII="}, {"id": "qt-dryer", "cat": "퀘타아이", "ind": "생활 · 가전", "title": "드라이기 시장 분석", "body": "언급량 추이, 구매 고려 요소, 모발 손상, 브랜드별 언급 점유", "data": "퀘타아이", "top": false, "w": 0, "dim": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAPCAIAAABxxpiMAAABd0lEQVR4nJ1T0W7UQAz0eDfX5NqUJxD//3UIUdpTT4hk1x7k3XAcp1SCzktix+sdzzhwN5LS0J4UAenyBwDQ87IPqmomeTq9mPvj/Jhzbl0k5+G60Kz2A280EpLZ3Z+fX8ZxfFqflmVxp9sKqYfDXUqp1nI3Pnz89NndG683kQHM8xxcyKRKgUoqyytkHdIgVhQGQIEbPtu0QFcG7mZmUAVQHVlF281fv7/eH6f7MVPk57KSMg4qIk6qxvjmBMSq5ZxUFWbV3c5L9M0JMVqTPCsEYkYASeHc1HbKIauZGyWp2PJjOk5DHqLRxTVFVJPS1ejHIFu41giy4su304f5+DAd3AnVbTSzWkrRhkvHXWiXKWriql7bHYgFuWb0z8DNKoQb8h5wh28Y4b6uq4iUUtr6Wa2xgT1pZu5O8lLTQi+lNKO2/YrRzueziEzTpPoXQTIsuwkvyeuvAHKw0nBmV+ybTA+v/s3tJcTuPH9L+E5Eo/+3bB+/AJNQDFgq8F2BAAAAAElFTkSuQmCC"}, {"id": "qt-mattress", "cat": "퀘타아이", "ind": "생활 · 가전", "title": "매트리스 시장 · 고객 인식 분석", "body": "언급량 추이, 중요 속성, 브랜드별 긍정 · 부정 평가", "data": "퀘타아이", "top": false, "w": 0, "dim": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAPCAIAAABxxpiMAAACMUlEQVR4nIWS224UMQyGbceTnRl2upVYCSRu6Pu/EYJLqpZWrbrdOeRkIyewqrig/9wkE8f5/dm4LPPpdBqGAQDWdQPEaZq894gYw8bMWAXviddlyTk/Pj46ZgdZSpY0E7ki5ePxc9d5ACglv5/o7v7u6em5lHI+n7982sdtds4t69J1uxglpuwc39x8FZH/+8KXl2cR3e/367r2w5iSPS5SikAMS1dLOxwOpZR2QUSIqNWrVZfS1l8PDyIyjuPxeJymyTlC7G9vf97d3zPz9fV1KWWapnqffnz/tqzrOI6Hw2G6uhr6AcBy4bouIWxErus6RCSieoA55xijc67xZmYAUNWlMh2GoQY75+hPaSFsLa5RSCmJCIB6vyOiN+YteylF1cKcs+zttLHDGIOqOudAFeqfdnBJoTX0AoWIYowi0vd9C2gObFgUgJlV5S+4f0VEpYq5O51eHJFdrsR3pt62MYacs9VadelmQwgAKaWKZm52d7ue/QAgy7wIsuaNCT/s94xghpdlNttIgPY5g+xAoT5TiNn5kblDhJg1rAFAnR8HxpB92V5FhBVUANHtyGgYaEWMsehmLcuK6AZFQiklbADgGTtPFUNAtWtzJYKl5JQlZttZqWa/Dp6Cs0qFURANIiEpKAKKWkdKyUWEbFG899b1kkPPbO9n8N6nnLDiDzH6rhNVq45cShHRJiel2HVdA9q6abM6n19DjBX+rnXbLNVV63eLvszLZfFGNmK/AS39iCsGtzOfAAAAAElFTkSuQmCC"}, {"id": "qt-laundry", "cat": "퀘타아이", "ind": "생활 · 가전", "title": "세탁 시트 신제품 기회 탐색", "body": "시장 트렌드, 사용 경험, 확산 채널, 미충족 니즈", "data": "퀘타아이", "top": false, "w": 0, "dim": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAPCAIAAABxxpiMAAACRklEQVR4nI1TyY7TQBB9Vb3YjmdhNJyRuICExP9/CRqJ5QIcyCzJTBI7Tru6CrWdCYO4UKfurnL320w/v3++X/5YLJquH4ZhuHp1AdB219UxNk0DAvvmzdsPMANhLjMjet48lw+x3u2lvWjBdnbRkgujyLv3H2OMznHWbManKwAwMxGp6unSeUHbru+227qpq1ipaVXVBBBTGob1+rFeLELwBAWoqioAm80mpdS2LROpWV3XMzpe3S1vbj7d3932fReDh2WzDNP14+rrty93t7/2fRdjFWMEETOvV6vlcrndbp33TdOcOFLOAljO6pwzs3Eczcx775wDTFWJeB6dW8w8tQrHE6+iURYxwIVgqnIYyHme5kzViEDHaQKYqIhMmFFMb/wRj0TGMpgGjIeHPTmT69eX5oKpMbKKmI8TKDtBM9Ni4t9FaUw2dNHhSZuiq8putb66vmAfHm5XPvjLCuoCXDBJmMyiEBHrwg4vAiEyZrVBaJR8tXDEtE/aPz4pcHbejhRU8rlLpAIXyPvy2WEPMwpRyKkVsUomUjocxEDcBC6YAe+caJE/BjbVfkTKkxoTnToQM5mIjWmz2xpRu2iruiqIREbNWQ2qGSDnnPeemVSL4q4QoGxGgCiSQOdkE1vqGLpo2xBCgVqIExOsqgrzw2EQEdUCg0qIi+U2e0RwZoFL4h1zQnY+2lTU911KKU51dHqq54wUSi+2sPnIMFs/p6lEb+4ynxwoFrxIWlm8DN7x6KgYcs7T2/B+MmIO67//9P/Xb8UHeRw2iUnvAAAAAElFTkSuQmCC"}, {"id": "qt-camera", "cat": "퀘타아이", "ind": "생활 · 가전", "title": "일회용 카메라 시장 · 트렌드 리포트", "body": "시장 규모, 트렌드, 이용 행태, 브랜드 동향", "data": "퀘타아이", "top": false, "w": 0, "dim": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAPCAIAAABxxpiMAAACJklEQVR4nJVT227TQBDdmR1f4sZJAFVtkBAPSLzxUfxPP4Ff6CPiE5B4BgkhVVWlQoPcpE1T2xt7ZwZtnLSmBSTG0q7PaHR8fGYGZhezxWLumdFa7/2TyWQ6naoqAJj/CSjL23BreBAxvKrenf34NzUhonNrZiaiYZ6piCUSZmvtg1JVecx+T1RXq6tFQURVVWfZgIicc4iYJImqkrUsQta2np/tPyeivxJdL4p5cT4Zj89Oz/J8L47jJElV5GZ1k8SJCOej0cHBAao3RoyB4MKfAuq6NmARoW1bABSRJImF2bMQkWefRDFR8E5ENtbdE/V7Ak3jVA0RIaiwR4qYQ6m1uK7LKI4NWGZBABXfep+mAxYFMCIGrFURMIGOOrWi+u1ivSzXL/azw3Gw+eeyPZ21wwG8nlqy0Hj4+sPXjX91KPs5Mpsogra8irIhS6jHnUhT3Jqijq8rRQAEWNVy6eKiBJYgh0XmFSxcVK7FqEGE409Xb9+dH70vOgbsDYIhULtLIAKBEm7HJ4jfFCCAbIg+nrjjz/bDF9e5dk+kj/rxIKM72Pm7F8Mk1VEK3ZfoznZVIxrOPpQeUwfvChrWslHXbjEw+66R82XtRbOERllsjLl17apqycLTPEUEUb1c1qpmOIj20gjAnMyq7ws3HtCbl3lQ5VzVNE2aDsgGaZ2QTj9CD24yoes7UUTbX/E+TAM0TbdoUW8nt1b8Dh9mNOz5pi2b9C+1V0oVIMculgAAAABJRU5ErkJggg=="}, {"id": "qt-public", "cat": "퀘타아이", "ind": "공공", "title": "공공 정책 SNS 여론 분석", "body": "주제어별 언급량 추이, 주요 논의, 정책 발표 전후 반응", "data": "퀘타아이", "top": false, "w": 0, "dim": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAPCAIAAABxxpiMAAACH0lEQVR4nHVT227bMAzlTbYSOwHWdNtDgb3s/z9owIAV6AZsWNeHJrEVXchBctZ1Q0IDNi2Jh+TRIT49/Xp4+DpNs1/5ME3jdtt3LqWMgHMIK+9vdje73c7MEBGuGCLiNE05J6sGAEZEzYH2X4MRkYjAALAGmME/eAhmwMzinIQQAHC73RLT1aTNVAtcMZyOh/svn4b1qqiawTCsU0rM7Fw3TxMLt4Q1gaG8e3+nqhd7FER7/PHwXU2YnOsQTdVyzn3fOderlv3hsN2MKaa7Dx+hQtQmFyJeI+IU0v44byBE9sM4lFyLL6pMSMxayzzT7JxgY62tEICV8rdTDKcIAN/uP/fr0a/qs1qvz1y35Ng+y2v/fIgp9l3/8/Fxsxlvb9+qliUN5hSL6jTPTgQRK/8iC8z/dCKmlFSVmecQnIj3/qVeTCk2RvpzDc0uKsYMqg4WUM1mplSbrRIAkGUj5/zC3DXdIYKqVoe4zBOo0vYNlLLo6gxEhIBkWtV2sa/XVg8wI4I13KbKBoQAMSlDEueWBhZ6z0fgHN2kvaxZMlBgZwVIlsyYc8o5H5+PxFgrqpUjAarVcYF62X8UaNB8slJMnJFgmsGAnazHoQIZQMmZpc4KES/z1UatzOHkvS85x5TGcVA1bCrzfZdzNkBVJUQRIdVy2O9rKABVPovvnBPyvUsx5ngqOaV0KjmGefadizEI17sTkU7Y913nBBF+A4PSUcwl9aObAAAAAElFTkSuQmCC"}], 분류 = ["앱 분석", "결제", "결제 + 위치", "퀘타아이 + DDP", "퀘타아이"], 로고 = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAaQAAABcCAYAAAAh+sH1AAAnrUlEQVR42u2deZRcVbX/P/ucW9WdoZN0dUKChDDI8EARRQR9Mj4GQxISUKPS3QGcwFl87ykqPx/CU3F6+nygICqCSXeAIDIlgICIzE4og4CMCYGM3U0G0umqe87+/VHVIQxJum7Vra50n+9atVgrTd069+xz9vfs4ewtBAQEBGxPuFJHMIaZwAdR3o6SQ/DACgz3UmA+M7gZRAd1nNfpSLKcAHwA5QCUZhSPZRlwL9DJVLklCPRlSJiCgICA7QY36nswnAschAEcoJtpMws4HHATfZzJLHlkkMY5HcM5wNtfM05T+jhihIX08WVmymNBuIGQAgICthcs1P8g4tsYIgrb0GpZIGYVjlOZJotqPM6vkuFcBDvAcS6nwBxmyK2BkAICAgLqn4w+TpaLcYAf4HciwLMOx3FMl7trNM7P0MD5xGWMMwN4elCmMlX+GAgpICAgoH7JaC8Mf8QwFlfmd7NAH/9AeBfTZC3puuneBNyHYXTCcf6dkRzCkbJ+uIrahNUeEBBQ58fmL9KQgIwA8sAI9gXaUx+nciYNCciof5yN7M8GPjScRR0IKSAgoH5xnY4HZm41FrMtFBMKTuJsTU/f3aCTgBnkKyI0gA+BSiCkgICAgPrTUPti2CGR1bE5IcHevJ1cauO0vJmI5gHHjbY8zn35DWOHq7ijsOID6hIT23eweXkbxGUvaWPd6sLqzr+ESRwCsEwkgipYHk1EjAVWpzJOzxvIUKnLrzhOGAe8GAgpIKBe9FBB343Yq8teomJxzt0GHB1mcQhA0ao9yVZkv2wrzuWr9Jx0xxkIKSAgycZUj/oycmc3SxwVicMEMlRcdi9QKOUDawWBCWU1jq4UCWlpRW7Fl3OeV9OQ4jhDDCkgICAgIXr5B54XKtJUEaDcn2rad4GHiVmJrXic9/AeeSkQUkBAQEC94UR5EcMVZCuwOoqXVH+e6jhnymrgqsRxpOI4PSblcQZCCggICKCSxIbv08tziZR9IxBzNX8m/SKmju+wkWWJxtkAxFzJVO4IhBQQEBBQrzhWXgA+jGddWcq+gWKVBs/nOEfSTxSYKUtQPopnQ1nR+UYgz4M0cAYyyBXKAyEFBAQEbAPT5DZi3odnKY3b0Fy2pOQL3ItnJsfL8zUb53S5EcdslGU0svXibHYTGf0BZRZHywqGfQ5LQEBAwPaA6XILGzmMPJcBL9FQsoKypU9j6b/KEvo4i7UcyzR5ahDIcxEbOYwCHQgbaHydcRYtvWfp40zyHMdx8mwQcEj7DggI2J4wS54BTuVGPY88RwNvQ5kAxBgWo9xLxO84RroGeZxPAu38Vvchz9Eob0UZDxSAxUTcjfJ7jpPuINRASAEBAdszjpPHgcep//jXo8CjQWAEl11AQEBAQCCkgICAgICAQEgBAQEBAYGQAgICAgICAiEFBAQEBARCCggICAgICIQUEBAQEBAIKSAgICAggDq/GPvZBsau3TESv4u3fme8TBI0B9qEiC31cCyArFHRVQJLjWFxYaNfwvr5q4f2tB8eMWGXXWzs91Sju4tnR9BxiFgUD6xVYYWILHaeJ8nyDCvmpdsjZcxHc5ls727e291V3RQRmYAyGsEUxyRrVHRlTcdUK4xtbY4i/0bvzRuBXURkB9CRIKU1qi+qMcvFy2JnzNNkG5aw7OINQ3Z5Tp49IrMus7eL7H7i3R4gLQgWxSH0CrJG0Udcd8dvUh/L7dpIzA7E7ITnDQgT8eQwNAGNaKkIj+BRerGsQ3kRWIWwnDzLcCznRBmWLcGrgvFtO0bOvNGLf6OByaq0IDQWdbjkQV9UWCaYZ12kT7GqbwksyCfvUVgttLTtbTxHiHAEyv7AzoiMRswAfkpBY4/KShUeF5G7xPnfxqMLf2Lpgt6aTPyOp41kw/pJZX+voQGcrKLrknVbm+uouf1dKnKi4o8SZS/EjCrOzVbnpACyGLgXkaud6buVVQvWV+V9m1v3M8hUhKNE9S2ITESs2aqsVAFXAJYA9wHXOM3fQs+CNdUUhW1pnYXaa8ruGCsWVXez7+6YuvVNNmcv43kP+Kmi7I+w47bf3QO+D3gO+LMiN3vMLXT/qgbFO2dnGduwE3gpe232xmtYN3ebpXQy49r390bbVZkuwp6IjV53PsSivu8vvrvjwBQIaDS9vBU4BMM78fwL8AaEJqKST2dr3WP7/6aAA2L6MKwCnkZ4ALiTiPs4OqWCq4t0Ahma6EvQfgK6OEa2vY8mto9CMxPp60tDTxXXwvg5b3Oe40GPFnTf4qFkG3pcPajfoMLTAnei5lo3xtzB4ss21o6QxszOmajhRKBNVA/GRCOLilQ3WxnltqAuvbg6UH0UuNJFMo9V855Mc8vb8XOm4bgqkRLEf8p3z7v0df/a0j5LVc8QOBSJTFGxDXRupL8td3FOVR9V4Se+4cVLWHZD+af0ie2jTKwnonxY4N1I1FCUly9DVpuPCcA9qcrFnvzF1SKmlAhJbHPbNBX5pKgegYlGVfTuAOq6EBaK14vjns67U1ucLSf9i1VzHyrZsvaUREDhAtfd+aUtH0za32yFr4C+F4kat9k6vjjHd/vujkOq8m5nq+EQ/hXHh1DeA+xBQ2kI/Z8kqqRfXGazjwcKdGO4E6WTRhZxpKyneoR0EVlOTkRIfXyJ6XLBtvdG+/GouQJ15e8NiU/3XZ1zX/9/OC1jc70nKHxC8IciUSb5/jCgHkUfRLnIZ/nVQDwqUUVElMmeJsppiNmt+I8eNK5QosorJlrMPog52zr3eXJt852VH6RGTOojxI4om6dFwPvXdmrJte1rkO+iMl3ElAg2Ln8+0JfXg5h9ROR80zfuZNPcfkbcM++egT7JNJ/0IQp8VcTuVzxJJpXXq8aE2UOM+a5VTibX9h+uu+O39eZ1yIxvO8B5vglmqohUsFZf/e7SAvZkFddmmtuuN8Z9M+66/M/VX5vGAKMQicpfm1vqt3p4ZFom/6d4voLYMcnWZwW4Ui1jORHls8QcShYpdXeFjdWat5Kl5F4ROc8RMQtlFn08yiK9gPX8kg9INTwxDVhGlB2dt4AMsNuTaoRIMj2lPvP6JNd2hOqG/0bMIVJ0xVW4P3yJnsxbMPITU/Afk5a2L7mujtuqntRgWlrn2KjhPiE6D8xuxYXsEh5htoVNimMcEn3SOu43ubaz2PG0kdX/LdGXj2Llfl7ZWMu0tLVb5A4RO734Dq6K8+EQMe9Qkd+a5taPb/MrE06ZZHNt88VE8wXZr/ry6peReTOY601z2xfriYxMrvVz3snvRezUl2Wh1dN4GgNqxUQnqEZ32Fzbt2n5SFNKmyHB2nydlx3z0Zxp3vlKIToPYUzpHWonlEV6CGO4FcMCIg4DhL4ScaQ9DA/kS3W3DfvQwI8Zy+9ZpIdUZUH4BCLyMOA3l+rpKZidtc2t30DlZhFzSDq6wSFiDkDNIpNr/Ur1CKl5zhTT3HaVEP0KZM/iIvY1WsH9G5+cSPQNs3HDbZnxrW+nDhHl2r4man4FMj61E2dx0YwSsT81ubYztmgZjG19q4ndbUj0oW26Yqqy0zUrxn5XmlvPGXxJnJaxubYLRKIfITRV71CwJZnEACOR6Ezj87dlxra+tR7XJ6PadzBR33Vi7ImDQEQNLNRvYLmViCMolMhhsPqkxkAfYDkIy80s1E8zXDC2tdk0Z6/EZM4Csqnuj6K+yopE37ItbefDbFsRIdmWtqOs8Hsx0fuKD/eDNItFYhJj3um9udXk2k+uC+FKcUJsS9u3VOy5RZvXpz8XqAjyP6a5tfW1xNh+sDdmkRizb+1cMUVz3Zjov8y4tk8NkjQczLa2ef3PkOjT6VnvW12f7/DW3GJbWmfVlRJqmdlksv4KEfvumrrnAG7RFoSrGMFZKA3k62heiqQ4kiwXsFC/NuTJaPRJ442Va8REs2p3KOkPx0SfsbnMeYkJyYxra0fNtcBuNV/EW2Vcxglyqcmd9NXBH49uNLmTPgP2K+UFAatBSmJEzAXk2vbd9M+5D+6jylWI2TF1y2ALpCRGvhfl2g8eDHHYXPbbmMwpg7Ze1VG0kM0VpqV1Tp2oIbG+6f/EZI6o+bxcqTkK/IYGZrBxEM+z2zLwYyDLuSzUTwxJIhKJYWqDyZhOkeiwQdkfGoPYL5pc66llE5LJtX9YjFwCOqr+VlHJQpDMN6X5pK8P3jA8CK2i8r3aktFmO0lss1H9YdEUP2WcIerAmMmvjObWWDZiRnrV/2OXUxprSQSiejjwn4N/ePIADaL256a59YODvVtMc+vHMPbUms/LTzXDaH5BI4dWLVkhTZXiAMv3WagHMtTgRG1z7ntiomMGdX8oCPI/jD9pzwETks21vleQi4DM4Dl5B+oiypxtcq1fGKwxCGY6YhoHbZ40RsQea1taZ1kTf0MkelvtLaPXIQcTHWTWFmrrVhUzqs4OTVnB/Dwa13rYIJ2K8+Rm7yQi56GDcKicwhk0cELdk9Hm54iIUcD/8FPNMFSgHgynI3y6Lg5rEuWMk/MGREjFhAHzCyBbHSW72YUAscXPpltuUh0XEeY7dlzbzEFUPIOv/Lz8DNHT68e16hH4dya2j6qtLOrs0CQyWo1cRq5t8mCMwGrmXCRqqfncLNS9gP9HoQpFzjKl+zoNRa1EpvTJlj79f8tUoShaHshyGFM4buiYR4pgDmHrt/FrfYg+YfOD2uvfaRh7yjjv418iZlxlp+z+C1IK6teBX6HQBdJXDPozWpDxwETEZl++Da8JlZDJYPSnjG1/iDXznqnfhSEpKVAFkQn1NSYPJtrb5N10D1fWnxw2u+S6aQ767xn56s6DRLsaH1/gOfu9cI6vlZWq6HsE2WuQDilfooExia2j/uoMeV7E8xDKwwhPUywNtA6IUbIIo/HsgLA7sB+wHw00UaggXlWs+vAJ4LqhQ0q+Qt2g1bberRf5PPCHLRKSNYX/RjL7JV/AUrSAvFsG7nqEhc5FD9K0YcUrywCdbWj+R1MGO9nBwcAJAscgtjEZEXqQaJIx8Y88Z59Qs01fFjkDuBhlI6giZME0IJbqpGVrecfO0o1q8H2o5ktDbQSb2exv1Xj9OdQNIfW/d1xA9VlFnxJlGSIbSlcUmxUmi+ruiNmxKJsqZOppjBg7y+SeONl3c2kNT8X7v+b6SS1wg+6CYXbibLosEPMEMeeT4VqOkSUMPKNvd/J8EPh3IsYTJ0wJh0O5UXflOHmWYQN52YjS2KNsQDRGJUJ0JBKZyoyH13hQpjKhfQ9WzXvyNYQUjWs7VEVOT2wZFRXri6r+hz6yF7PqsuWb/vaaojLneHpYUyj+5RHgksz4OW9zzn9VxLw/kRusuOmPN81PfMj30Fk3wvXuefA3gN5qvPtnQTIvQl6zYkY59ZNF9V0e3idi908/MaLfYvcP4/Va4C5r/LN5zHo0lixRk/Nud4weCbwPsbtUZCmrR9BDyJ28U23qvm3rUOCeUPVzrZfrCqP7/rnFWolNc1ps1r8Vde8FnY1EEyomJlUEOZdJH17I8l+uGtIuTOGExNZRFijwa5RPMk3Kn6dj5GngPBbpQjzXErFr2aTkgSyjKXAo8OywISJ1z6HuJlVut14eL4h2YXwBbzIZKy3Oub0FPRqRGYjdoTIvmoKJRhoXz/Dwv68ipLMjb574pojNJPoRsaj3f7LKxwsvzv17kuEVVs99AJhtmttOF5EfgIwsn5QUQb5Oru0GujvWDupJXP1LqPu+y7gLWXn5Cl5VxaR0eHwMuJXJs79vXsp+UoRvgqSTIFE8MDyr6Nf9yPyV/cr4dcb0D+AGRp90ns34sxBzRvLxKEg0zqp7l4OrBk8WulbFnec1fyE9C9Z4gK3VgF43t8vBbcBtjGv9rjXxF0E+AcYmtxo9SLSz7ct/zsHX6tel3F9nVl5LahKBusYBPGZ6omnKAHnuJ+ZkZkplVdWnyYPcoJ8kw/UIUZLSmijvBuYObS6y4N3zivu+L5i5/cV4Xy2+AiwG/grMJ9c22ar7KsgnKzv4KKhOA34UvfLy61MzwB6anIzcrT42H/IDqCy8zW3b0/FTm2tbCdIBMqK8l/Vgoj2Nxqd4OH/QBKz+aUFPHnDRzaULej38wDS3LheRy6reHqQoo1s88UfpueI5ugfwnfXzVzv4gsm1vigSfT35aUhA5RAGg5DEgvePi7iTXdf8PyZ6xoudix18xubabgP9GZiWxKSkDoTTGd/2E1Z3LKuf0/Emt/EqJX5CvDwOLFGjq1CzYVOBMvxIVNds8xJsnv3LtkqKZQYdylcrJqN+zJCbWKh3kS1Vhig/5PJmVKVYsmdokpGqu8arnkFP5+IBf6+7Y6mDT5nm1qdF7PcSE1LRbbc/E06ZuJnCm21V9QuSKAHDgroHfcGfxPqOrmrNk+vu+I3JtZ0pYv+vbEWoHlH9DBPbL6l93x4D6p5xwjS6Ox8vn4w7O22u7VDEfqJqqdsSoRrf5KP87CTtK3x34Rsmx1EiUbIDC4qKP2CQNtsj3svxrJn/TDXWZNTculLFX5uclBQkmmBcfIqHb9cHEcUr0fhq1FzjsvIAKzpWVvTYArtjGF+2jrJAzEOMLAa5q/iaV2M4Ilk1LHbit4wEhkb/r9ce1s73PaP+Ay4uJDMeOr9vm1v3x0TtSXUDIhOsc/ttYp+oOTpIkHeX/0ABfK/gP55GYz3fvceP1ce3IDZJdtdetqDH1XyDq64TaKWr4/GkT3FOvov3a6vTssqAjx/z2ezJyXspLXCC/DD5KUgRZFdybWNqfDBY7sW/v5pZl3FP592IfhS0UGFc7VQmzx7BoDaM1gLe/a/T+EDX3fFJ1zP3ZlbMW1mFZK7dyGASERLcxZFS7ZTAP5FHy95OCghj8YxhqEEi8PElrmfu55OS0SZ9FZlz8G5dcn1lRNXvv4mQVMwcxNqErqmfx90JXSHbxDneYL6O+jihd/KUGl/KRPHnxN0d91X0nDXznlH87yq/MiBFpWPcpysNojvN/w7vliZbdArKeKydQG1zXD9L1/zHqv1g19V5Lep/jEQVxJLs3nZD9tDBi6mxDNVZrmfeF+i54rkqP/4Nr7hmWN7nkRRe93mU9YkIqdiZdiQMMTedj//osuZzVCMFc9W8JxG5oRJ9Jeibit9u+UgT6PTyb3EL+Hidc+5Hac5d3DPvXlV3Z9lWUtFtdzjNc6bUapOrur/5MZkfV4ncbqhSLOsK13X57yp+Vs+CNYjcm2zRKQgjolh3qJ2rzl/jujtSi1m52H4DjZckvoVZnMf3D1KCxwvG+xmup/PGlBwF415xX7ycNgyOlSlU9V4PrEt4gLf093QdKtl06jcakc9VNZwh/opKErEUs0tUvMWdfyfYKeV35zSoultYe8VTpH/V/XLgyAQphU1G3dEeLqlBiRZQ/8NyWvZudRd4/uyNi6kkuUFdn/H+B656grhHkNnJCVvHU5sKEXnr9VupXkRbN7dLm9vPF2O+l6gkT/E7RzGxfVTt4pwCaC/Gtxd6Ov+a4o79OZ5FZZdSjIEC/0yBkGKyFdeLGCJ8ZMDHV8Q9nfdX9YBm/X02pqsYW9UE9+W0P6lBj305w6bc58jVNfG9WL3dOtdb7JRYdhr4caROSAZ8vNTTdG21nlhQv8QqqxEzKdHJo5hVd09hzeV/qyLnPpT8jpqg6JgauSN+X1jT+ZfU12Vk51lX+HKyTegBdo0KvDmG+2uljETdeXFX5+2p/s40WQosDdq/DqGuYCznV73S5crLV2qu9R8iJmHik4w1cLZReHcyd53b4DPmvppM4uoXnlHhybLjF6qIcFBKHTxf7X65hZ6L11TtmWv2XKMiy5MHCgVEr6nmzUhXkMWo9iYekzCqRoq3oya/s+qy5SA3J/adS2Q8/Cu1S/J4JM7ID4adEl7BRhRluEMsiv6psHrPB9KgOoGHkusGbTQ0P7aToHuT6MYYS1jV+1xtZvKOWOAfL9cdK+cUanbKSN+eaXsVFW6lygkdqK4s/503Va1w1shdVV7Qq4GeCioVRKm7pHy81mvhdmrWCstfX1lpHz24RlW/Ufhe7a9BDBJu10Zu1B25SfdnCscjjA6UJIAsSqusmiL/rOQUGVmJ9gGayyak4uJ+Ehbka9gE75+JlLMY67zfn+IN45SChK5gMQ/6qusQWV1B4HJ5wRWqG99bs+t6ck/2gLyhPluSGFT0EbqvqJm7yHt7vyV+qdj2ovyqIsC+cHYE58Qpu5Sf8lHh10NGty7SBrKMwzEBz054pmDYBdgVZWd62REYjzKGCIur08aA1NRdp8brnT41upOlleiFSFX3E7EJ2m0Lgi6vZVsBLegqSfSygqjulzJZdhVc/oUUHvxiMhNYUHiOngVVLp10Tqy09YhIffKRCOL5S00LuK15dKnm9n5GkDcnCeYCk5nw7HhWsTxVl7K6BcnvoQ0i6XgmAbtg2A1hd5RdgZ2BHckzAWUsGSKym0r9vFyovf+/MQHFO6NrYuufTO0XvKxWk5zuIkH2qaBF82xb0KNrOKOjklcJ0L3SFLQKXazdN4W6ebI+ecYfy1NSzOvqu+uLPljbX/xLAd37MYy8ufzZVkDHZvJ+xwIpEpI6J+KvqXudeac2s4H9gIPxHITyJiw7IYwhsw3CCaQzkPJdK+lu6E7tJ2zhJdRq0iZ3kaK7SeIKwjK2+KnzJnhaOoUy28KClNqoyppUXC5KbzLRCoL0pGQNvlSVAhJpNQQ08vQgGGZPJk8+scYb/wbgAVIsZRWPcg/SXYcyu153wnI0wgzW806EyWQ2I5x+0ukLlFLxwRnthss2pmchmT4VXNKrKpHApIqqtG4XUUJFlBZy2VF0szad+0fp3HFQ1T5Jvv760lG+0le/LgkXO++X13yFqS5JXHuzGI+dmOr9OPjrFttsDM6eFG7gCCwfAaaSYTxSsnJ8IJ/0rqBJb7oHMylF6iQRN0RAbpgIYzTYJmDt9jXuOqwwrBQSZ/6lP7YNiF0zCBbSygpdKbl0XcryAPUTFzoWyxfxHEUWoQDkCQggAkYyHHIhlUbiwsgg8ir5xeqXwXuJGzfU/nft2kqmRfFj0izpJ8hjgy6aG3QXLN9COAmLBEso4LWEJEOpRtNWy5tHmcg0hNohQ73jpc8Tbax5eFvU9arYxN83QqNL7/zgRczSQbaKpmG5iAw70xcsooAtRjvr1feSwrtazQaRD4fTx2DA+2qU+kgns4qNcey6B9Ey+iiWqxF2ZmMNJVRqfIuFTRl6AXXvshs+eqqQ8UHkAekgUymhaYqKeQOxWT9IltEpWC5CiXBpFR7YjHzMZseSAuBZB6wiZjmwP4ZRoVpDPROSaozIMLAcRBENhDTUDx2KhVG1PwtbH+ErMXIkTjEFcCPZfF/N+50u0sOx/ASIqlIhQUrWjtnsPlIeRVlbIp3ngWeBpzA8CTyL5wUyrGYnCizmESx7hPtK9R1D6gVJmNgg25EdrBZ8MNqHfhipkcyGhtpXZJGmovc72fFbk16AHlBcjZhMQ23V8HU6HvgZhpEVXYiQkh/HAH3ExDyL8BDK3xEeBZ5hBMtooIt/3UpK8yJtCE677cJCkjUILQlL/F8lmF9sH6/qtGBHPB1EPtSNJBmJLzRBCk3etvqz0lJROSWVNGM8MZm+2noHLGfRyJ5srICIMkABR8y9CNcAvyPmcWZK+VmUIxA2hO1R94SkwgpBdk9S7VuEla573k1hGgPqJ5uSxig2O8TwVG1/200u+pMS2kciK4aMGG7UvYGPJ86ks5tiQFch/JD3cG9d3scLqDqMwOIK2i1MDlMYQH31exGP2bX2EUqzRyUVmAX/wpCRged0GhiVKG5U5PRuPCdxnMxmqtwTyGgYEZKijyUMlAKyM5xtwjQG1FMQSUTfUms/oaL7JrsYK6C6Ltb4eYZGS4gxCO9LFDcygPISjg8wTS4Pa3k4Wkiif0/m+FYEdmbSkpYwjQHUU61vlYNq+pPj2yeJyF4VJAa9QI9fMUSso4OwTEmU4p0BPN9lmtxW9XHlsQgmpHzXOSG5QuYh1K8tPwFFAWmJ+uK9wzQG1FW1b9EDGN+2Y61+0sZyIJjmRIQkgqIP17TRZboG6qGJrmQVs+hWAhemdE5pAEaEDVLv1QvW7rZYkScSZUSKFS96RJjGgPpKbIjGGeWo2ilhNyt5oQUB4Z4hJIC3JoodRYByN9NkVUrLYgJKM+EmYr2XDjonFuSuRBtKPageX+wzFBBQR/A6pya/M/qk8WCmJ2scWWycZ8TfOSTm/Eq1CFNIGEoD0mus6DiABhqCy47tonTQTaj/fKIqwiJvj5rNwXFPjU55ubYxqBlX9vcKUS/rf7kqiHw4GEkOEXNEZnzr2wurO/+S6okuK62InZSMkAyofyJuaniYriEw7xMYQS/NiZW+YVWKrsT3ho2xnRCSE73H4p8DuzPlHm/EWCU6A2pDSFb5OiIfQ+OyLvGS6bvKwUeCyIcJxGS992cCH0jtN8a2NgtyRqkjcbJ6qupvZHF6HTxrih4aaKCxAivEppT5ty/CcaFkENuDyw7o7liLcm0yt50D5ESbaz8m/eGellHRYxCaEFPGxzYhEqyjYWYlgX2vbW6fmtrhyMpZSLQbSQMT6pwIVw6pQmSVlOfx7Ew6mX/nkk14LypgEAgJMJZL0Thh1SmJUM5nVPsOqVpHLS8dJ5g3FZWNlvHxqOpfg7iHHSyi5zNh9qSqP3hc6wyQzyWOHYlF1f857l765yEz2yNKvV8lEWmAcFAK1tFpZHlfaAS4nRFSYXXnXxW9jURNxjwYs7fJ+rm0fKSJtILHnm+X379JwLteH5m/BHEPN3gQu4eJGy6jZWbV1mVmfOvbMfILkExFzX1ELoY7ho4jqYdehHWJCCkuEdJC3a9q41moJ2D5YbCMtkNCAlSc+R6asNGYOsRkjjW+72pybdUtKdQ0p8VkzHyM3SdBjAsV/saqN4bCqgzTBAdjjzXadHkxI64yROPaDvXOXANmh8SuOgyoe9rDVUNqrj8geeB5TMK2ihkagf+iOvX0TsfSCYwMhLR9EhJuzbzbVfV6JGHfPo0RY4+2yB021/b+apR7j8a1HmYyeosYe3Qy94gAugDOCcty2JJSjEg0zWTtbbal7QgSxi9Nru2zKuYGRCZTiZYTg4r+gO6OtQy9yk0PJ971eSDD+1mkZyb+/et1T27STiwXASNwYfmzHXeMVY89y3r3b4g0JXJHqAPM7iALTK79NoELnfO/Y01nz4CfMbF9lI31nSgfU3ifIJnEZKRxlxd/RRB1ICXBvAXV39qWtvmiXBh35/8EC9y2rhlYOFbZcIaIfXeRiLSiM6Bq/JDPmEsZml7Su/CcQfL7QmD5NjfqZJTvME2WMrBY0VsQTgVOIUOO/OA1sw+oZgvznl89os1t3xKJzisrtfo1EUoQsUehepS1soRc+32q/o+iPG4ilhVU1lOwMZFmI+Im9UxUI3sI5gDyejAie5bSYkl8GhULGl9K1+UvBFEHlCLnGTAnK67NNGcfENruVJG/icRLxUsvWFHcODWym3jeAXoY2N2KvY5cVWobiZovs2LuSwzNQhl3k6cbSy7RttWSmLJ8hjyzuVFvAn4PPA50Y8ijWISxOKYABwBHIhxIlgYKEBIYhhIhAb4n/wPTrEeKyRybnJTYbAPLFMRMEbEfQD3ee7VoHuscECkmizGImFdkxlWmAAxovMJhfxjEHPDKNucOwIqYAxFzoKCgESr9ay9CkFL16f61WIWflgh84VLX07loyE7vDFnOIr2JDK2JiUFLpGKYSIZTUE6hAHj68MSlIqmNZBFMicDiQEQMtRjSy1iQ97iPofFTybLutqAENO63dgRMAyIjQbKbTq8al5RFFcI9Iqjq1+j+1fNBzAFbtJg2rTl91b+76q1FSnc+ffyoi+2Xhvy0xlxIjKs4guxLJJPfpK0asIxCGIFBNllDheCeG+KEBPRc8ZwIJ6F+NZh0TqqbPlWGRKDxAt+z5y+CiAPqYpuJrhWRD7NubteQf93juRvH9WRTUBc+PbURUM+EBMRdHX9CdDZoVzqkRBodQ8G7v7q8fipk1jFsm/RVIcGzimPRgnp3Wtw97/7hMf2ieL5KnjXYurkivd2osEBIW4Hr6vi9qDsB1aXVcd+lTkaPOs/7WT9/dRDvMCUj1UtBuwdfAwkgTtV/zvd0Dq9MzxnyKJ4vY+vgbJAFHA/huYko7JDtmpAA4p75dznjjlHv7i/eUZL6exOJUO/ud16ms2beM0G0w7aoKorcjOhHgPzgrVUDsFHxp/mezouGpSymy0Vs5Mc0DDIZxTxPzAdQfk1olLP9ExIAXfMf88Kx+PgCirWC6ugVDGg813s9LpBRAKIjXVfnterjj4C8VPO1KhaUpah/r+/uuGRYy2ISX2Ajv6RxEM6xDYDjSfLMZKY8hvAweXw9nqcDyiUkgO6Ota6n47Oon6Ho34ouPDN47hCJAF2i+FNdd8fJZV2+DRjy8C/O70D8LPDPJK4+UnbygkXVLXIuf4Tr6bxx2AvhQCkwgtPYyHcxaE1cZrZERjG34DmGmfLXUiWIR1CeC7GkoUJIJbiezhu97TtU1Z0B+nRticmUiIhVaPwdZ/SdvrvjsiDKgC3EQG9zcBgad4BoOnHQ/jWpi9X70313fiZrr3gqzH4JR0rMNDmTmNl4nqAxpc5HFmgElNXkORPH8Rwnz276+wmyDuUPIY7E9nUxdkBYtWC9hx8xZvZcYxs+iOFUUd6BRFKsrlCt3MxSxpQYUIeiD6Lucq/SQc+8JdVvVxCVf/dELOAaSeceZybR6b54CTNLWp75RGOygI8G+N7JZeHj6FWW/VIH7ba5tUPRMwU5vOhWq6AKSP+aLBZfWKzqL/FR/FNWXr4inXUgBiPZotbVMs+cbgT1EVP6NdfpHcCngI/TwGS0dKk1adtzU9JiChR4gTyXE/NjZsjTW1hXv8Yyp0RcA/uNAlnyAzxxC1mSaIJGoJfMgPeGSRDLFwuSkp7qH1ridSqg+ZGVnxXWLuj2cCEc/rOoeco7nLoZgv83EfkXkHGl6+6bXSZgCwOVV/23/2acrlb0MfX6B4vc6FrG/Yknz0/lTrYzPGziwpll7w7jQHguFbeTkd8aLeTxcXnsblRE5IGUrNQO1cLDScbkVe4ckCyseTCZLFQ83Lslyx7Ovtm2PHUEPm5F+DdgF7DmlWtTt7w2RUpEpqtV/X2gV/mCuSH1+0WxLNPI/Sc4m8AJ0sPSlQXqATNlNXAui/RC8sxCeD+ed2DJbVIVr3eelc0+/dRQwON5jjz3IVyH4VbeIyu3+vsZbqWXzwONZSwtRyPLBniZt4OXeIhCmadxhyDcPjA95R40mj8Tn0BPqV+SpngLsSwzidYpIGxMKbx3tmHCU7tbJ2/x6t8msC/orgI7FIu20ghq+iPQKHnQDSDdii4X5BlFHxPMg47oEXoufY6AAKrfgtxGcoAqB6PyNhF9I6qTQJoQsqAC4kF7QVarymJBH0S4x6n5Iz1zl4RJrAJu1t1QDkJ5J7AfyhSgBWVU0RrfVLNhLcIy4J8IDwB/BP7OVOkOkzg08P8BA4e+rT2MBD0AAAAASUVORK5CYII=";
+const 소금 = "M1IErPvR7bMVzIOViDZWNQ==", 횟수 = 600000, 판 = "f9e1f7239f";
+// 보고서와 표지는 d\ 안에 암호화돼 있다. 비밀번호로 열쇠를 만들어 이 브라우저 안에서만 푼다.
+const 받은것 = {}; let 열쇠 = null, 표지들 = null, 지금주소 = null;
+window.담기 = (id, b) => { 받은것[id] = b; };
+const 풀기64 = b => Uint8Array.from(atob(b), c => c.charCodeAt(0)), 묶기64 = u => btoa(String.fromCharCode(...u));
+function 불러오기(id) {
+  return 받은것[id] ? Promise.resolve(받은것[id]) : new Promise((ok, no) => {
+    const t = document.createElement("script"); t.src = `d/${id}.js?v=${판}`;
+    t.onload = () => { t.remove(); 받은것[id] ? ok(받은것[id]) : no(Error("empty")); };
+    t.onerror = () => { t.remove(); no(Error("load")); }; document.head.append(t);
+  });
+}
+// 새로 올린 뒤에는 브라우저가 옛 첫 화면을 들고 있을 수 있다. 판이 다르면 새 화면으로 다시 연다.
+async function 새판이면열기() {
+  try {
+    const t = await (await fetch(`index.html?${Date.now()}`, {cache: "no-store"})).text(), 새 = t.match(/판 = "(\w+)"/);
+    if (!새 || 새[1] === 판 || location.search === `?v=${새[1]}`) return false;
+    location.replace(`${location.pathname}?v=${새[1]}${location.hash}`); return true;
+  } catch { return false; }
+}
+const 쓸수있나 = () => !!window.crypto?.subtle && "DecompressionStream" in window;
+const 열쇠로 = raw => crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+async function 비번으로(pw) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw.trim().normalize("NFC")), "PBKDF2", false, ["deriveBits"]);
+  return new Uint8Array(await crypto.subtle.deriveBits({name: "PBKDF2", hash: "SHA-256", salt: 풀기64(소금), iterations: 횟수}, k, 256));
+}
+async function 풀기(id, k) {
+  const b = 풀기64(await 불러오기(id));
+  const z = await crypto.subtle.decrypt({name: "AES-GCM", iv: b.slice(0, 12), additionalData: new TextEncoder().encode(id)}, k, b.slice(12));
+  return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+}
+async function 열기(raw) { const k = await 열쇠로(raw); 표지들 = JSON.parse(await 풀기("covers", k)); 열쇠 = k; }
+// 열쇠는 화면이 떠 있는 동안만 갖고 있다. 새로고침은 이어지고, 탭이나 창을 닫으면 잠긴다.
+// (브라우저가 닫은 탭을 되살려도 열리지 않게 15초가 지난 것은 버린다)
+let 날열쇠 = null;
+const 저장 = {
+  읽기() {
+    try {
+      localStorage.removeItem("sample-report"); // 전에 계속 열어 두던 방식의 흔적을 지운다
+      const [s, k, t] = (sessionStorage.getItem("sample-report") || "").split("|"); sessionStorage.removeItem("sample-report");
+      const 지남 = Date.now() - t; return s === 소금 && k && 지남 >= 0 && 지남 < 15000 ? 풀기64(k) : null;
+    } catch { return null; }
+  },
+  쓰기(raw) { 날열쇠 = raw; },
+  지우기() { 날열쇠 = null; try { sessionStorage.removeItem("sample-report"); } catch {} }
+};
+addEventListener("pagehide", () => { if (날열쇠) try { sessionStorage.setItem("sample-report", 소금 + "|" + 묶기64(날열쇠) + "|" + Date.now()); } catch {} });
+addEventListener("pageshow", e => { if (e.persisted) try { sessionStorage.removeItem("sample-report"); } catch {} });
+const app = document.getElementById("app"), toast = document.getElementById("toast");
+let 분류고름 = "전체", 산업고름 = "전체", 검색 = "", 방금열림 = false, 위치 = 0;
+const 열림 = () => !!열쇠;
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ic = (d, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I = {
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', find: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  left: '<path d="m15 5-7 7 7 7"/>', right: '<path d="m9 5 7 7-7 7"/>', link: '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',
+  down: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>', full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>'
+};
+const 머리 = () => `<header class="head"><div class="head-in"><a class="logo" href="#/" aria-label="목록으로"><img src="${로고}" alt="엠브레인"></a>${열림() ? `<button class="btn" id="lockall">${ic(I.lock, 16)}잠그기</button>` : ""}</div></header>`;
+const 표지 = (r, 대표) => `<div class="cover">${대표 ? `<span class="best">대표</span>` : ""}${열림() ? `<img src="data:image/jpeg;base64,${표지들[r.id]}" alt="">` : `<img class="dim" src="${r.dim}" alt=""><span class="lock">${ic(I.lock, 15)}</span>`}</div>`;
+const 알림 = t => { toast.textContent = t; toast.classList.add("on"); clearTimeout(알림.t); 알림.t = setTimeout(() => toast.classList.remove("on"), 1800); };
+
+function 걸러(분, 산) {
+  const q = 검색.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return 보고서.filter(r => (분 === "전체" || r.cat === 분) && (산 === "전체" || r.ind === 산) && q.every(w => `${r.title} ${r.body} ${r.data} ${r.ind} ${r.cat}`.toLowerCase().includes(w)));
+}
+function 목록() {
+  document.title = "샘플보고서 · 엠브레인";
+  app.innerHTML = `${머리()}<main class="page">
+    <div class="top">
+      <h1>샘플보고서</h1>
+      <div class="search">${ic(I.find)}<input type="search" id="q" placeholder="보고서 검색" aria-label="보고서 검색" value="${esc(검색)}"></div>
+    </div>
+    <nav class="side" id="side" aria-label="분류"></nav>
+    <div id="body"></div>
+    ${열림() ? `<section class="who"><h2>담당자</h2>${표지들.담당자.map(p => `<div><b><span>${esc(p.팀)}</span>${esc(p.이름)}</b><a href="tel:${p.휴대폰}">${p.휴대폰}</a><a href="tel:${p.전화}">${p.전화}</a><a href="mailto:${p.메일}">${p.메일}</a></div>`).join("")}</section>` : ""}
+  </main>`;
+  document.getElementById("q").addEventListener("input", e => { 검색 = e.target.value; 채우기(); });
+  채우기(); scrollTo(0, 위치);
+}
+function 채우기() {
+  const 산업 = [...new Set(보고서.map(r => r.ind))];
+  const 줄 = (종류, 값들, 고름, 셈) => `<ul>${["전체", ...값들].map(v => `<li><button class="f" data-k="${종류}" data-v="${v}" aria-pressed="${v === 고름}">${v}<span>${셈(v)}</span></button></li>`).join("")}</ul>`;
+  const side = document.getElementById("side"), 밀림 = [...side.querySelectorAll("ul")].map(u => u.scrollLeft);
+  side.innerHTML = `<h2>데이터</h2>${줄("분류", 분류, 분류고름, v => 걸러(v, 산업고름).length)}<h2>산업</h2>${줄("산업", 산업, 산업고름, v => 걸러(분류고름, v).length)}`;
+  side.querySelectorAll("ul").forEach((u, i) => u.scrollLeft = 밀림[i] || 0);
+  const rs = 걸러(분류고름, 산업고름), body = document.getElementById("body");
+  body.className = 방금열림 ? "fresh" : ""; 방금열림 = false;
+  const 카드 = r => `<a class="item${r.top ? " pick" : ""}" href="#/r/${r.id}">${표지(r, r.top)}
+    <h3>${esc(r.title)}</h3><p>${esc(r.body)}</p><small>${esc(r.data)}</small></a>`;
+  const 묶음 = c => `<section class="sec"><h2>${c}</h2><div class="grid">${rs.filter(r => r.cat === c).map(카드).join("")}</div></section>`;
+  body.innerHTML = rs.length ? 분류.filter(c => rs.some(r => r.cat === c)).map(묶음).join("")
+    : `<div class="none"><p>검색 결과가 없습니다</p><button class="btn" id="clear">조건 지우기</button></div>`;
+}
+function 비번(r) {
+  document.title = `${r.title} · 엠브레인`;
+  app.innerHTML = `${머리()}<main class="gate">
+    <a class="back" href="#/">${ic(I.left, 16)}목록</a>
+    <div class="gate-in">
+      ${표지(r)}
+      <div>
+        <h1>${esc(r.title)}</h1><p>${esc(r.body)}</p><small>${esc(r.data)}</small>
+        <form novalidate>
+          <label for="pw">비밀번호</label>
+          <div class="pw">
+            <input id="pw" type="password" autocomplete="current-password" aria-describedby="err">
+            <button type="button" id="see" aria-label="비밀번호 보기" aria-pressed="false">${ic(I.eye)}</button>
+          </div>
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn main">보고서 열기</button>
+        </form>
+      </div>
+    </div>
+  </main>`;
+  scrollTo(0, 0);
+  const pw = document.getElementById("pw"), err = document.getElementById("err"), see = document.getElementById("see"); pw.focus();
+  see.onclick = () => { const 보임 = pw.type === "password"; pw.type = 보임 ? "text" : "password"; see.setAttribute("aria-pressed", 보임); pw.focus(); };
+  pw.oninput = () => { pw.removeAttribute("aria-invalid"); err.textContent = ""; };
+  const 단추 = app.querySelector(".main");
+  app.querySelector("form").onsubmit = async e => {
+    e.preventDefault();
+    const 틀림 = t => { pw.setAttribute("aria-invalid", "true"); err.textContent = t; pw.select(); };
+    if (!pw.value.trim()) return 틀림("비밀번호를 입력해 주세요");
+    if (!쓸수있나()) return 틀림("브라우저를 최신으로 업데이트한 뒤 다시 열어 주세요");
+    if (단추.disabled) return;
+    err.textContent = ""; pw.removeAttribute("aria-invalid"); 단추.disabled = true; 단추.textContent = "여는 중";
+    try {
+      const raw = await 비번으로(pw.value); await 열기(raw); 저장.쓰기(raw); 방금열림 = true; 그리기();
+    } catch (x) {
+      if (await 새판이면열기()) return;
+      단추.disabled = false; 단추.textContent = "보고서 열기";
+      틀림(x.name === "OperationError" ? "비밀번호가 맞지 않습니다" : "불러오지 못했습니다. 인터넷 연결을 확인해 주세요");
+    }
+  };
+}
+function 열람(r) {
+  document.title = `${r.title} · 엠브레인`;
+  const n = 보고서.indexOf(r), 앞 = 보고서[n - 1], 뒤 = 보고서[n + 1];
+  const 옆 = (x, d, t) => x ? `<a class="btn icon" href="#/r/${x.id}" aria-label="${t}: ${esc(x.title)}" title="${esc(x.title)}">${ic(d)}</a>` : `<button class="btn icon" disabled aria-label="${t}">${ic(d)}</button>`;
+  const 단추 = (id, 그림, 글) => `<button class="btn" id="${id}" aria-label="${글}">${ic(그림, 16)}<span class="txt">${글}</span></button>`;
+  app.innerHTML = `<main class="view">
+    <div class="bar">
+      <a class="back" href="#/" style="margin:0" aria-label="목록">${ic(I.left, 16)}<span class="txt">목록</span></a>
+      <h1>${esc(r.title)}</h1>
+      <div class="acts">
+        ${옆(앞, I.left, "이전 보고서")}${옆(뒤, I.right, "다음 보고서")}
+        ${단추("down", I.down, "다운로드")}${단추("copy", I.link, "링크 복사")}${Element.prototype.requestFullscreen ? 단추("full", I.full, "전체 화면") : ""}${단추("lockall", I.lock, "잠그기")}
+      </div>
+    </div>
+    <div class="stage">
+      <div class="sk"><i></i><i></i><i></i><i></i></div>
+      <iframe title="${esc(r.title)}" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads" allowfullscreen></iframe>
+    </div>
+  </main>`;
+  const f = app.querySelector("iframe"), 칸 = f.parentNode, 받기 = document.getElementById("down"); 받기.disabled = true;
+  // 폭이 고정된 보고서(r.w)는 그 폭으로 그린 뒤 화면에 맞게 줄인다
+  const 맞추기 = () => {
+    if (!f.isConnected) return removeEventListener("resize", 맞추기);
+    const 배 = r.w ? Math.min(1, 칸.clientWidth / r.w) : 1;
+    f.style.cssText = 배 < 1 ? `width:${r.w}px;height:${칸.clientHeight / 배}px;transform:scale(${배});transform-origin:0 0` : "";
+  };
+  맞추기(); addEventListener("resize", 맞추기);
+  const 싣기 = async () => {
+    칸.classList.remove("bad"); 칸.querySelector(".fail")?.remove();
+    try {
+      const html = await 풀기(r.id, 열쇠); if (!f.isConnected) return;
+      지금주소 = URL.createObjectURL(new Blob([html], {type: "text/html;charset=utf-8"}));
+      f.onload = () => 칸.classList.add("on"); f.src = 지금주소;
+      받기.disabled = false; 받기.onclick = () => { const a = document.createElement("a"); a.href = 지금주소; a.download = `${r.title}.html`; a.click(); };
+    } catch {
+      if (await 새판이면열기() || !f.isConnected) return;
+      칸.classList.add("bad"); 칸.insertAdjacentHTML("beforeend", `<div class="fail"><p>보고서를 불러오지 못했습니다</p><button class="btn">다시 시도</button></div>`);
+      칸.querySelector(".fail .btn").onclick = 싣기;
+    }
+  };
+  싣기();
+  document.getElementById("full")?.addEventListener("click", () => f.requestFullscreen());
+  document.getElementById("copy").onclick = async () => { try { await navigator.clipboard.writeText(location.href); 알림("링크를 복사했습니다"); } catch { 알림("링크를 복사하지 못했습니다"); } };
+}
+function 그리기() {
+  if (지금주소) { URL.revokeObjectURL(지금주소); 지금주소 = null; }
+  const r = 보고서.find(x => location.hash === "#/r/" + x.id);
+  !r ? 목록() : 열림() ? 열람(r) : 비번(r);
+}
+app.addEventListener("click", e => {
+  const f = e.target.closest(".f");
+  if (f) { f.dataset.k === "분류" ? 분류고름 = f.dataset.v : 산업고름 = f.dataset.v; 채우기(); app.querySelector(`.f[data-k="${f.dataset.k}"][aria-pressed=true]`).focus({preventScroll: true}); }
+  if (e.target.closest(".item")) 위치 = scrollY;
+  if (e.target.closest("#clear")) { 분류고름 = 산업고름 = "전체"; 검색 = ""; 목록(); }
+  if (e.target.closest("#lockall")) { 저장.지우기(); 열쇠 = 표지들 = null; 위치 = scrollY; 그리기(); }
+});
+(async () => {
+  const raw = 저장.읽기();
+  if (raw) try { await 열기(raw); 저장.쓰기(raw); } catch (x) { if (x.name === "OperationError") 저장.지우기(); }
+  addEventListener("hashchange", 그리기); 그리기();
+})();
+</script>
+</body>
+</html>
